@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiry Details | BRAINTECH SOLUTION</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F6F4EC;
+            color: #202B32;
+            padding: 40px 20px;
+        }
+
+        .message-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            border-bottom: 2px solid #D6B66C;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #123B30;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .detail {
+            margin-bottom: 22px;
+        }
+
+        .detail label {
+            display: block;
+            color: #123B30;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .detail p {
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .message-body {
+            background: #F6F4EC;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-button {
+            background: #123B30;
+            color: white;
+        }
+
+        .back-button:hover {
+            background: #1b5746;
+        }
+
+        .email-button {
+            background: #D6B66C;
+            color: #202B32;
+        }
+
+        @media (max-width: 600px) {
+            .message-container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="message-container">
+
+        <div class="header">
+            <h1>Enquiry Details</h1>
+            <p>BRAINTECH SOLUTION — Administrator Panel</p>
+        </div>
+
+        <div class="detail">
+            <label>Sender's Name</label>
+            <p>{{ message.name }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Email Address</label>
+            <p>{{ message.email }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Subject</label>
+            <p>{{ message.subject }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Date Received</label>
+            <p>{{ message.created_at.strftime('%d %B %Y, %I:%M %p') }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Message</label>
+            <div class="message-body">{{ message.message }}</div>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="button back-button">
+                Back to Dashboard
+            </a>
+
+            <a href="mailto:{{ message.email }}"
+               class="button email-button">
+                Reply by Email
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

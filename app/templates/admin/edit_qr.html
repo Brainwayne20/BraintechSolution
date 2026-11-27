@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit QR Code | BRAINTECH SOLUTION</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>Edit QR Code</h1>
+    <p>Update your QR code details.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div>
+            <label for="name">QR Code Name</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   value="{{ qr.name }}"
+                   required>
+        </div>
+
+        <div>
+            <label for="content">Website URL or Text</label>
+            <textarea id="content"
+                      name="content"
+                      required>{{ qr.content }}</textarea>
+        </div>
+
+        <button type="submit">Update QR Code</button>
+
+        <a href="{{ url_for('qr_code_management') }}">
+            Cancel
+        </a>
+
+    </form>
+
+</body>
+</html>

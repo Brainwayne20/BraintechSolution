@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Management | BRAINTECH SOLUTION</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>QR Code Management</h1>
+    <p>Create and manage your QR codes.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+    <form method="POST" action="{{ url_for('generate_qr') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div>
+            <label for="name">QR Code Name</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="e.g. Business Website"
+                   required>
+        </div>
+
+        <div>
+            <label for="content">Website URL or Text</label>
+            <textarea id="content"
+                      name="content"
+                      placeholder="Enter your website URL or text"
+                      required></textarea>
+        </div>
+
+        <button type="submit">Generate QR Code</button>
+
+    </form>
+
+    <hr>
+
+<h2>Generated QR Codes</h2>
+
+<form method="GET" action="{{ url_for('qr_code_management') }}">
+
+    <input
+        type="search"
+        name="search"
+        placeholder="Search QR codes by name..."
+        value="{{ search }}"
+    >
+
+    <select name="status">
+        <option value="all" {% if status == "all" %}selected{% endif %}>
+            All QR Codes
+        </option>
+
+        <option value="active" {% if status == "active" %}selected{% endif %}>
+            Active QR Codes
+        </option>
+
+        <option value="inactive" {% if status == "inactive" %}selected{% endif %}>
+            Inactive QR Codes
+        </option>
+    </select>
+
+    <button type="submit">Search / Filter</button>
+
+    <a href="{{ url_for('qr_code_management') }}">Clear</a>
+
+</form>
+
+<div class="qr-stats">
+
+    <div class="qr-stat-card">
+        <h3>Total QR Codes</h3>
+        <p>{{ total_qr_codes }}</p>
+    </div>
+
+    <div class="qr-stat-card">
+        <h3>Total Scans</h3>
+        <p>{{ total_scans }}</p>
+    </div>
+
+    <div class="qr-stat-card">
+        <h3>Active QR Codes</h3>
+        <p>{{ active_qr_codes }}</p>
+    </div>
+
+    <div class="qr-stat-card">
+        <h3>Inactive QR Codes</h3>
+        <p>{{ inactive_qr_codes }}</p>
+    </div>
+
+</div>
+
+<section class="top-qr-performance">
+    <h2>Top Performing QR Codes</h2>
+
+    {% if top_qr_codes %}
+        {% for qr in top_qr_codes %}
+            <div class="top-qr-item">
+                <div>
+                    <h3>{{ qr.name }}</h3>
+                    <p>QR Code Performance</p>
+                </div>
+
+                <span>{{ qr.scan_count }} scans</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No QR codes available yet.</p>
+    {% endif %}
+</section>
+
+{% for qr in qr_codes %}
+    <div>
+        <h3>{{ qr.name }}</h3>
+        <p>
+    <strong>Created:</strong>
+    {{ qr.created_at.strftime('%d %B %Y') }}
+</p>
+        <p>
+    <strong>Total Scans:</strong> {{ qr.scan_count }}
+</p>
+<p>
+    <strong>Status:</strong>
+    {% if qr.is_active %}
+        Active
+    {% else %}
+        Inactive
+    {% endif %}
+</p>
+
+        <img
+            src="{{ url_for('static', filename='qr_codes/' + qr.filename) }}"
+            alt="QR Code for {{ qr.name }}"
+            width="200"
+        >
+
+        <p>{{ qr.content }}</p>
+
+        <a
+            href="{{ url_for('static', filename='qr_codes/' + qr.filename) }}"
+            download>
+            Download QR Code
+        </a>
+
+        <a href="{{ url_for('edit_qr', qr_id=qr.id) }}">
+            Edit QR Code
+        </a>
+        <a href="{{ url_for('qr_analytics', qr_id=qr.id) }}">
+    View Analytics
+</a>
+
+        
+<form method="POST"
+      action="{{ url_for('toggle_qr_status', qr_id=qr.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if qr.is_active %}
+        <button type="submit">Deactivate QR Code</button>
+    {% else %}
+        <button type="submit">Activate QR Code</button>
+    {% endif %}
+</form>
+
+
+        <form method="POST"
+      action="{{ url_for('delete_qr', qr_id=qr.id) }}"
+      onsubmit="return confirm('Are you sure you want to delete this QR code?');">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit">Delete QR Code</button>
+
+</form>
+    </div>
+{% else %}
+    <p>No QR codes generated yet.</p>
+{% endfor %}
+
+</body>
+</html>
