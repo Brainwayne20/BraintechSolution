@@ -1,8 +1,9 @@
 from datetime import datetime, timezone, timedelta
 import os
+from io import BytesIO
 import qrcode
 from sqlalchemy import or_
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, send_file
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import (
@@ -279,6 +280,30 @@ def create_app():
 
         return redirect(qr.content)
 
+    # Generate QR Code Image Without Local File Storage
+    @app.route("/qr-image/<token>")
+    def qr_code_image(token):
+        qr = QRCode.query.filter_by(token=token).first_or_404()
+
+        dynamic_url = url_for(
+            "dynamic_qr_redirect",
+            token=qr.token,
+            _external=True
+        )
+
+        qr_image = qrcode.make(dynamic_url)
+
+        image_buffer = BytesIO()
+        qr_image.save(image_buffer, format="PNG")
+        image_buffer.seek(0)
+
+        return send_file(
+            image_buffer,
+            mimetype="image/png",
+            as_attachment=request.args.get("download") == "1",
+            download_name=f"qr_{qr.token}.png"
+        )
+
         
     # QR Code Management Page
     @app.route("/admin/qr-codes")
@@ -362,20 +387,7 @@ def create_app():
 
         db.session.add(new_qr)
 
-        dynamic_url = url_for(
-            "dynamic_qr_redirect",
-            token=token,
-            _external=True
-        )
 
-        qr_image = qrcode.make(dynamic_url)
-
-        filepath = os.path.join(
-            app.config["QR_CODE_FOLDER"],
-            filename
-        )
-
-        qr_image.save(filepath)
 
         db.session.commit()
 
@@ -474,25 +486,6 @@ def create_app():
         return redirect(url_for("qr_code_management"))
 
 
-        # Delete QR Code
-    @app.route("/admin/qr-codes/<int:qr_id>/delete", methods=["POST"])
-    @login_required
-    def delete_qr(qr_id):
-        qr = db.get_or_404(QRCode, qr_id)
 
-        filepath = os.path.join(
-            app.config["QR_CODE_FOLDER"],
-            qr.filename
-        )
-
-        if os.path.exists(filepath):
-            os.remove(filepath)
-
-        db.session.delete(qr)
-        db.session.commit()
-
-        flash("QR code deleted successfully.", "success")
-
-        return redirect(url_for("qr_code_management"))
     
     return app
