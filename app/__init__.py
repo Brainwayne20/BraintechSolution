@@ -4,6 +4,7 @@ import qrcode
 from sqlalchemy import or_
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 from flask_login import (
     LoginManager,
     login_user,
@@ -14,6 +15,7 @@ from flask_login import (
 from flask_wtf.csrf import CSRFProtect
 
 db = SQLAlchemy()
+migrate = Migrate()
 
 login_manager = LoginManager()
 login_manager.login_view = "admin_login"
@@ -36,6 +38,7 @@ def create_app():
 
     # Initialize database
     db.init_app(app)
+    migrate.init_app(app, db)
 
     # Initialize authentication and security
     login_manager.init_app(app)
