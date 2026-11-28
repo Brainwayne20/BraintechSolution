@@ -64,34 +64,28 @@ class QRCode(db.Model):
         nullable=True
     )
 
+    scan_count = db.Column(
+        db.Integer,
+        default=0,
+        nullable=False
+    )
 
-scan_count = db.Column(
-    db.Integer,
-    default=0,
-    nullable=False
-)
+    is_active = db.Column(
+        db.Boolean,
+        default=True,
+        nullable=False
+    )
 
-is_active = db.Column(
-    db.Boolean,
-    default=True,
-    nullable=False
-)
-
-created_at = db.Column(
+    created_at = db.Column(
         db.DateTime,
         default=lambda: datetime.now(timezone.utc),
         nullable=False
     )
 
-created_at = db.Column(
-        db.DateTime,
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False
-    )
-
-def __repr__(self):
+    def __repr__(self):
         return f"<QRCode {self.name}>"
 
+    
 class QRScan(db.Model):
     __tablename__ = "qr_scans"
 
@@ -112,3 +106,5 @@ class QRScan(db.Model):
     ip_address = db.Column(db.String(45), nullable=True)
     device_type = db.Column(db.String(50), nullable=True)
     browser = db.Column(db.String(100), nullable=True)
+
+
