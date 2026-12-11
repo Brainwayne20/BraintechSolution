@@ -1133,3 +1133,198 @@ body {
     overflow-x: hidden;
 }
 
+
+
+/* BRAINTECH NAVBAR — MONIS-STYLE DESIGN */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--emerald);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+.site-header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    min-height: 82px;
+    padding: 16px 8%;
+    background: var(--emerald);
+}
+
+.site-header .logo {
+    flex-shrink: 0;
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header .logo span {
+    color: var(--gold);
+}
+
+.site-header .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.site-header .nav-links a {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.site-header .nav-links a:hover {
+    color: var(--gold);
+}
+
+.site-header .nav-links .nav-button {
+    display: inline-flex;
+    justify-content: center;
+    padding: 11px 21px;
+    border-radius: 5px;
+    background: var(--gold);
+    color: var(--emerald);
+    font-weight: 700;
+}
+
+.site-header .nav-links .nav-button:hover {
+    background: var(--ivory);
+    color: var(--emerald);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    width: 44px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    margin: 5px auto;
+    border-radius: 2px;
+    background: var(--white);
+}
+
+@media (max-width: 1050px) {
+    .site-header .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+        gap: 15px;
+    }
+
+    .site-header .nav-links {
+        gap: 13px;
+    }
+
+    .site-header .nav-links a {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 850px) {
+    .site-header .navbar {
+        position: relative;
+        min-height: 74px;
+        padding: 15px 6%;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .site-header .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        padding: 10px 6% 20px;
+        background: var(--emerald);
+        box-shadow: 0 10px 18px rgba(0,0,0,.16);
+    }
+
+    .site-header .nav-links.is-open {
+        display: flex;
+    }
+
+    .site-header .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 12px 4px;
+        font-size: 15px;
+    }
+
+    .site-header .nav-links .nav-button {
+        width: fit-content;
+        margin-top: 10px;
+        padding: 12px 22px;
+    }
+}
+
+@media (max-width: 550px) {
+    .site-header .logo {
+        font-size: 18px;
+    }
+}
+
+/* FINAL MOBILE NAVBAR ALIGNMENT FIX */
+@media (max-width: 850px) {
+    .site-header .navbar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .site-header .logo {
+        display: inline-block;
+        flex: 0 1 auto;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .site-header .mobile-menu-toggle {
+        display: block;
+        flex: 0 0 44px;
+        margin-left: auto;
+    }
+}
+
+
+/* GOLD RECTANGULAR NAVBAR BORDER */
+.site-header .navbar {
+    border: 2px solid #D6B66C;
+}
+
+
+/* GOLD OUTLINE AROUND MOBILE HAMBURGER */
+.site-header .mobile-menu-toggle { border: 1px solid #D6B66C; }
